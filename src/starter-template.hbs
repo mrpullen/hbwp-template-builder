@@ -1,0 +1,152 @@
+{{!--
+  Starter Template - Card Grid
+  =============================
+  Edit this template and see live changes in the preview panel.
+
+  Available Data:
+  - items: Array of list items from your JSON data
+  - user: Current user profile
+  - wpId: Web part instance ID (use for unique CSS class names)
+
+  All handlebars-helpers are available (comparison, string, math, date, etc.)
+  Custom HBWP helpers: hbwp-form, hbwp-submit, hbwp-input, filter, percentage, concat, etc.
+--}}
+
+<style>
+  .card-grid-{{wpId}} {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 8px;
+    font-family: var(--body-font, 'Segoe UI', sans-serif);
+  }
+
+  .card-{{wpId}} {
+    border: 1px solid var(--neutralLight, #edebe9);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--white, #ffffff);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .card-{{wpId}}:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+  }
+
+  .card-header-{{wpId}} {
+    padding: 16px;
+    background: linear-gradient(135deg, var(--themePrimary, #0078d4), var(--themeSecondary, #2b88d8));
+    color: white;
+  }
+
+  .card-header-{{wpId}} h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .card-header-{{wpId}} .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.25);
+  }
+
+  .card-body-{{wpId}} {
+    padding: 16px;
+  }
+
+  .card-body-{{wpId}} p {
+    margin: 0 0 12px 0;
+    color: var(--neutralSecondary, #605e5c);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .card-meta-{{wpId}} {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--neutralTertiary, #a19f9d);
+  }
+
+  .card-footer-{{wpId}} {
+    padding: 12px 16px;
+    border-top: 1px solid var(--neutralLight, #edebe9);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .priority-high { color: #d13438; font-weight: 600; }
+  .priority-medium { color: #ca5010; font-weight: 600; }
+  .priority-low { color: #107c10; font-weight: 600; }
+
+  .welcome-banner-{{wpId}} {
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    background: var(--themeLighter, #deecf9);
+    border-radius: 8px;
+    border-left: 4px solid var(--themePrimary, #0078d4);
+  }
+
+  .welcome-banner-{{wpId}} h2 {
+    margin: 0 0 4px 0;
+    color: var(--themeDark, #005a9e);
+    font-size: 18px;
+  }
+
+  .welcome-banner-{{wpId}} p {
+    margin: 0;
+    color: var(--neutralSecondary, #605e5c);
+    font-size: 13px;
+  }
+
+  .item-count-{{wpId}} {
+    color: var(--neutralTertiary, #a19f9d);
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+</style>
+
+{{!-- Welcome banner using user data --}}
+<div class="welcome-banner-{{wpId}}">
+  <h2>Welcome, {{user.displayName}}!</h2>
+  <p>{{user.department}} &bull; {{user.jobTitle}}</p>
+</div>
+
+<div class="item-count-{{wpId}}">
+  Showing {{items.length}} items
+</div>
+
+{{!-- Card grid --}}
+<div class="card-grid-{{wpId}}">
+  {{#each items}}
+  <div class="card-{{../wpId}}">
+    <div class="card-header-{{../wpId}}">
+      <h3>{{this.Title}}</h3>
+      <span class="badge">{{this.Category}}</span>
+    </div>
+    <div class="card-body-{{../wpId}}">
+      <p>{{this.Description}}</p>
+      <div class="card-meta-{{../wpId}}">
+        <span>By {{this.Author.Title}}</span>
+        <span class="priority-{{lowercase this.Priority}}">{{this.Priority}}</span>
+      </div>
+    </div>
+    <div class="card-footer-{{../wpId}}">
+      <span>{{this.Status}}</span>
+      {{#if this.URL}}
+        <a href="{{this.URL.Url}}" target="_blank" style="color: var(--themePrimary, #0078d4); text-decoration: none;">
+          {{this.URL.Description}} →
+        </a>
+      {{/if}}
+    </div>
+  </div>
+  {{/each}}
+</div>

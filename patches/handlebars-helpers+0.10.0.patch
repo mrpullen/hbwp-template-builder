@@ -1,0 +1,59 @@
+diff --git a/node_modules/handlebars-helpers/lib/utils/utils.js b/node_modules/handlebars-helpers/lib/utils/utils.js
+index 4f9eb18..599e270 100644
+--- a/node_modules/handlebars-helpers/lib/utils/utils.js
++++ b/node_modules/handlebars-helpers/lib/utils/utils.js
+@@ -2,37 +2,37 @@
+ 
+ var utils = require('lazy-cache')(require);
+ var fn = require;
+-require = utils;
++var _require = utils;
+ 
+ // Array utils
+-require('array-sort', 'sortBy');
+-require('arr-flatten', 'flatten');
++_require('array-sort', 'sortBy');
++_require('arr-flatten', 'flatten');
+ 
+ // Html utils
+-require('to-gfm-code-block', 'block');
+-require('html-tag', 'tag');
++_require('to-gfm-code-block', 'block');
++_require('html-tag', 'tag');
+ 
+ // JavaScript language utils
+-require('kind-of', 'typeOf');
++_require('kind-of', 'typeOf');
+ 
+ // matching utils
+-require('is-glob');
+-require('micromatch', 'mm');
+-require('falsey');
++_require('is-glob');
++_require('micromatch', 'mm');
++_require('falsey');
+ 
+ // Number utils
+-require('is-even');
+-require('is-number');
++_require('is-even');
++_require('is-number');
+ 
+ // Object utils
+-require('create-frame');
+-require('get-object');
+-require('get-value', 'get');
+-require('for-own');
++_require('create-frame');
++_require('get-object');
++_require('get-value', 'get');
++_require('for-own');
+ 
+ // Path utils
+-require('relative');
+-require = fn;
++_require('relative');
++// require restored
+ 
+ /**
+  * Expose `utils`

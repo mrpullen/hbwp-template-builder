@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBWP Template Builder</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <!-- Top toolbar -->
+  <header id="toolbar">
+    <div class="toolbar-left">
+      <h1>HBWP Template Builder</h1>
+    </div>
+    <div class="toolbar-center">
+      <button id="btn-load-json" title="Upload JSON data file">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M7.5 1a.5.5 0 0 1 .5.5V6h4.5a.5.5 0 0 1 0 1H8v4.5a.5.5 0 0 1-1 0V7H2.5a.5.5 0 0 1 0-1H7V1.5a.5.5 0 0 1 .5-.5z"/></svg>
+        Load JSON
+      </button>
+      <button id="btn-load-template" title="Upload .hbs template file">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0H4zm5 1.5v3A1.5 1.5 0 0 0 10.5 6H14v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5z"/></svg>
+        Load Template
+      </button>
+      <button id="btn-save-template" title="Download current template as .hbs file">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12l-4-4h2.5V3h3v5H12L8 12zM2 14h12v1H2v-1z"/></svg>
+        Save Template
+      </button>
+      <button id="btn-save-json" title="Download current JSON data">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12l-4-4h2.5V3h3v5H12L8 12zM2 14h12v1H2v-1z"/></svg>
+        Save JSON
+      </button>
+      <span id="status-bar" class="status-bar"></span>
+    </div>
+    <div class="toolbar-right">
+      <label class="toggle-label" title="Auto-refresh preview on changes">
+        <input type="checkbox" id="auto-refresh" checked />
+        Auto-refresh
+      </label>
+      <button id="btn-refresh" title="Manually refresh preview">Refresh</button>
+      <select id="theme-select" title="Preview theme">
+        <option value="light">Light Theme</option>
+        <option value="dark">Dark Theme</option>
+        <option value="sp-blue">SP Blue</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="json-file-input" accept=".json" style="display:none" />
+  <input type="file" id="template-file-input" accept=".hbs,.handlebars,.html,.txt" style="display:none" />
+
+  <!-- Main layout: 3-pane split -->
+  <div id="main">
+    <div id="pane-data" class="pane">
+      <div class="pane-header">
+        <span class="pane-title">JSON Data</span>
+        <span class="pane-hint" id="data-hint">Paste or load JSON</span>
+      </div>
+      <div id="editor-data" class="editor-container"></div>
+    </div>
+    <div id="pane-template" class="pane">
+      <div class="pane-header">
+        <span class="pane-title">Handlebars Template</span>
+        <span class="pane-hint" id="template-hint">.hbs</span>
+      </div>
+      <div id="editor-template" class="editor-container"></div>
+    </div>
+    <div id="pane-preview" class="pane">
+      <div class="pane-header">
+        <span class="pane-title">Preview</span>
+        <button id="btn-toggle-html" class="pane-btn" title="Toggle raw HTML view">HTML</button>
+      </div>
+      <iframe id="preview-frame" sandbox="allow-scripts allow-same-origin"></iframe>
+      <pre id="preview-html" class="preview-html" style="display:none"></pre>
+    </div>
+  </div>
+
+  <!-- Error panel -->
+  <div id="error-panel" class="error-panel" style="display:none">
+    <span id="error-text"></span>
+    <button id="btn-close-error">&times;</button>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

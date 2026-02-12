@@ -1,0 +1,26 @@
+diff --git a/node_modules/create-frame/utils.js b/node_modules/create-frame/utils.js
+index d7dc8fa..67ffd4e 100644
+--- a/node_modules/create-frame/utils.js
++++ b/node_modules/create-frame/utils.js
+@@ -2,16 +2,16 @@
+ 
+ var utils = require('lazy-cache')(require);
+ var fn = require;
+-require = utils;
++var _require = utils;
+ 
+ /**
+  * Lazily required module dependencies
+  */
+ 
+-require('define-property', 'define');
+-require('extend-shallow', 'extend');
+-require('isobject', 'isObject');
+-require = fn;
++_require('define-property', 'define');
++_require('extend-shallow', 'extend');
++_require('isobject', 'isObject');
++// require restored
+ 
+ /**
+  * Expose `utils` modules

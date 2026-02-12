@@ -1,0 +1,351 @@
+:root {
+  --toolbar-bg: #1e1e1e;
+  --toolbar-fg: #cccccc;
+  --pane-header-bg: #252526;
+  --pane-header-fg: #cccccc;
+  --border-color: #3c3c3c;
+  --accent: #0078d4;
+  --accent-hover: #106ebe;
+  --error-bg: #5a1d1d;
+  --error-fg: #f48771;
+  --btn-bg: #333333;
+  --btn-fg: #cccccc;
+  --btn-hover-bg: #444444;
+  --body-bg: #1e1e1e;
+  --status-fg: #888888;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px;
+  background: var(--body-bg);
+  color: var(--toolbar-fg);
+}
+
+/* ── Toolbar ───────────────────────────────── */
+#toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--toolbar-bg);
+  border-bottom: 1px solid var(--border-color);
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+#toolbar h1 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.toolbar-left, .toolbar-center, .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-center {
+  flex: 1;
+  justify-content: center;
+}
+
+#toolbar button, #toolbar select {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+#toolbar button:hover {
+  background: var(--btn-hover-bg);
+}
+
+#toolbar button svg {
+  flex-shrink: 0;
+}
+
+#toolbar select {
+  appearance: auto;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--toolbar-fg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.status-bar {
+  font-size: 11px;
+  color: var(--status-fg);
+  white-space: nowrap;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Main layout ──────────────────────────── */
+#main {
+  display: flex;
+  height: calc(100vh - 40px);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  overflow: hidden;
+}
+
+#pane-data,
+#pane-template {
+  flex: 1;
+  border-right: 1px solid var(--border-color);
+}
+
+#pane-preview {
+  flex: 1;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--pane-header-bg);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.pane-title {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pane-hint {
+  font-size: 11px;
+  color: var(--status-fg);
+}
+
+.pane-btn {
+  height: 22px !important;
+  padding: 0 6px !important;
+  font-size: 11px !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 3px !important;
+  background: var(--btn-bg) !important;
+  color: var(--btn-fg) !important;
+  cursor: pointer;
+}
+
+.pane-btn:hover {
+  background: var(--btn-hover-bg) !important;
+}
+
+.pane-btn.active {
+  background: var(--accent) !important;
+  color: white !important;
+  border-color: var(--accent) !important;
+}
+
+/* Editor containers */
+.editor-container {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Preview */
+#preview-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: white;
+}
+
+.preview-html {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ── Error panel ──────────────────────────── */
+.error-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 16px;
+  background: var(--error-bg);
+  color: var(--error-fg);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 999;
+  border-top: 1px solid #6e2020;
+}
+
+.error-panel button {
+  background: none;
+  border: none;
+  color: var(--error-fg);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* ── Gutter (split.js) ───────────────────── */
+.gutter {
+  background: var(--border-color);
+  cursor: col-resize;
+  flex-shrink: 0;
+}
+
+.gutter:hover {
+  background: var(--accent);
+}
+
+/* ── Drag & drop overlay ─────────────────── */
+.drop-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,120,212,0.15);
+  border: 2px dashed var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ── Fluent Component Picker ─────────────── */
+.fluent-picker-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10vh;
+  z-index: 10000;
+}
+
+.fluent-picker {
+  width: 520px;
+  max-height: 60vh;
+  background: #252526;
+  border: 1px solid #464647;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.fluent-picker-search {
+  width: 100%;
+  padding: 10px 14px;
+  background: #3c3c3c;
+  border: none;
+  border-bottom: 1px solid #464647;
+  color: #cccccc;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.fluent-picker-search::placeholder {
+  color: #888888;
+}
+
+.fluent-picker-search:focus {
+  background: #454545;
+}
+
+.fluent-picker-list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 4px 0;
+}
+
+.fluent-picker-group {
+  padding: 8px 14px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0078d4;
+  user-select: none;
+}
+
+.fluent-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  cursor: pointer;
+  color: #cccccc;
+  outline: none;
+  transition: background 0.1s;
+}
+
+.fluent-picker-item:hover,
+.fluent-picker-item:focus {
+  background: #094771;
+  color: #ffffff;
+}
+
+.fluent-picker-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.fluent-picker-tag {
+  font-size: 11px;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  color: #888888;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+.fluent-picker-item:hover .fluent-picker-tag,
+.fluent-picker-item:focus .fluent-picker-tag {
+  color: #aaaaaa;
+}
